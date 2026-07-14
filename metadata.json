@@ -1,0 +1,6 @@
+{
+  "name": "To-Do List",
+  "description": "A modern, responsive, and production-ready To-Do List web application with local storage, light/dark mode, filters, and stats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

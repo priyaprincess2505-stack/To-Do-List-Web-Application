@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List Dashboard</title>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
+    
+    <!-- Main Dashboard Container -->
+    <main id="main-dashboard" class="max-w-4xl mx-auto px-4 py-8 md:py-12 space-y-8">
+      
+      <!-- Top Action Bar & Header -->
+      <header id="header-bar" class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200/60 dark:border-slate-800/60">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="p-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
+              <i data-lucide="check-square" class="w-6 h-6"></i>
+            </span>
+            <span id="greeting-text" class="text-sm font-semibold text-slate-500 dark:text-slate-400">Hello,</span>
+          </div>
+          <h1 id="app-title" class="text-3xl md:text-4xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
+            My To-Do <span class="text-indigo-600 dark:text-indigo-400">Dashboard</span>
+          </h1>
+          <p id="current-date-text" class="text-sm text-slate-500 dark:text-slate-400 font-medium">Tuesday, July 14, 2026</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Create Detailed Task Button -->
+          <button id="open-create-modal-btn" class="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-medium text-sm rounded-xl shadow-sm transition-all cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Detailed Task</span>
+          </button>
+
+          <!-- Theme Toggle Switcher -->
+          <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all cursor-pointer" title="Toggle Theme (Light/Dark)">
+            <i data-lucide="sun" class="w-5 h-5 theme-toggle-icon block dark:hidden"></i>
+            <i data-lucide="moon" class="w-5 h-5 theme-toggle-icon hidden dark:block"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Bento-style Statistics Grid -->
+      <section id="statistics-section" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Card 1: Total Tasks -->
+        <div id="card-total" class="p-5 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Total Tasks</p>
+            <h3 id="stat-total" class="text-3xl font-bold font-display text-slate-800 dark:text-white">0</h3>
+          </div>
+          <span class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </span>
+        </div>
+
+        <!-- Card 2: Completed Tasks -->
+        <div id="card-completed" class="p-5 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Completed</p>
+            <h3 id="stat-completed" class="text-3xl font-bold font-display text-emerald-500">0</h3>
+          </div>
+          <span class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
+            <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </span>
+        </div>
+
+        <!-- Card 3: Pending Tasks -->
+        <div id="card-pending" class="p-5 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Pending</p>
+            <h3 id="stat-pending" class="text-3xl font-bold font-display text-amber-500">0</h3>
+          </div>
+          <span class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
+            <i data-lucide="clock" class="w-6 h-6"></i>
+          </span>
+        </div>
+      </section>
+
+      <!-- Completion Rate Progress Indicator -->
+      <section id="progress-indicator" class="p-5 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 id="stat-progress-percent" class="text-sm font-semibold text-slate-700 dark:text-slate-300">0% Completion</h4>
+          <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">Keep going!</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="stat-progress-bar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Controls Row: Add, Search, Filters, Sorters -->
+      <section id="controls-section" class="space-y-4">
+        
+        <!-- Search & Quick-Add Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Quick Add Input -->
+          <div class="flex items-center gap-2 p-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm">
+            <input type="text" id="quick-task-title" placeholder="⚡ Quick add title... (Press Enter)" class="flex-1 px-3 py-2 bg-transparent text-sm border-0 focus:ring-0 focus:outline-hidden text-slate-800 dark:text-slate-100" />
+            <button id="quick-add-btn" class="p-2 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white rounded-xl cursor-pointer" title="Quick Add Task">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Dynamic Live Search -->
+          <div class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+            <input type="text" id="search-input" placeholder="Search tasks instantly... (Press '/' to focus)" class="flex-1 bg-transparent text-sm border-0 focus:ring-0 focus:outline-hidden text-slate-800 dark:text-slate-100" />
+            <span class="hidden md:inline px-2 py-0.5 text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 dark:text-slate-500 rounded border border-slate-200 dark:border-slate-700">/</span>
+          </div>
+        </div>
+
+        <!-- Filters, Sorters, and Actions Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm">
+          
+          <!-- State Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+            <button data-filter-status="all" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white dark:bg-indigo-500 transition-all cursor-pointer">
+              All
+            </button>
+            <button data-filter-status="active" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-all cursor-pointer">
+              Active
+            </button>
+            <button data-filter-status="completed" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-all cursor-pointer">
+              Completed
+            </button>
+          </div>
+
+          <!-- Dropdown Sorting/Filtering Options -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Sort dropdown -->
+            <div class="flex items-center gap-1">
+              <i data-lucide="arrow-down-up" class="w-3.5 h-3.5 text-slate-400"></i>
+              <select id="sort-select" class="bg-transparent border-0 text-xs font-semibold text-slate-600 dark:text-slate-300 focus:outline-hidden py-1 pl-1 pr-6 cursor-pointer">
+                <option value="createdAtDesc">Newest First</option>
+                <option value="createdAtAsc">Oldest First</option>
+                <option value="dueDateAsc">Due Date</option>
+                <option value="priorityHigh">Highest Priority</option>
+              </select>
+            </div>
+
+            <!-- Priority Select filter -->
+            <div class="flex items-center gap-1 border-l border-slate-100 dark:border-slate-800 pl-2">
+              <i data-lucide="flag" class="w-3.5 h-3.5 text-slate-400"></i>
+              <select id="filter-priority" class="bg-transparent border-0 text-xs font-semibold text-slate-600 dark:text-slate-300 focus:outline-hidden py-1 pl-1 pr-6 cursor-pointer">
+                <option value="all">All Priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <!-- Category filter -->
+            <div class="flex items-center gap-1 border-l border-slate-100 dark:border-slate-800 pl-2">
+              <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
+              <select id="filter-category" class="bg-transparent border-0 text-xs font-semibold text-slate-600 dark:text-slate-300 focus:outline-hidden py-1 pl-1 pr-6 cursor-pointer">
+                <option value="all">All Categories</option>
+                <option value="personal">Personal</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="finance">Finance</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Task Lists & Empty State -->
+      <section id="task-list-section" class="space-y-3">
+        
+        <!-- Target container for tasks -->
+        <div id="task-container" class="space-y-3"></div>
+
+        <!-- Custom Beautiful Empty State -->
+        <div id="empty-state" class="hidden flex-col items-center justify-center text-center p-10 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-sm space-y-4">
+          <div class="p-4 bg-indigo-50/50 dark:bg-indigo-950/20 text-indigo-500 rounded-full">
+            <i data-lucide="clipboard-list" class="w-12 h-12"></i>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">All caught up!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm">
+              No tasks found. Try adjusting your filters, searching for something else, or creating a new task to get started on your day!
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Footer Action Area -->
+      <footer id="footer-actions" class="flex items-center justify-between pt-4 border-t border-slate-200/60 dark:border-slate-800/60 text-xs text-slate-400 dark:text-slate-500 font-medium">
+        <span>Organized &amp; Productive</span>
+        <div class="flex items-center gap-3">
+          <button id="clear-completed-btn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer">
+            Clear Completed
+          </button>
+          <span class="text-slate-200 dark:text-slate-800">|</span>
+          <button id="clear-all-btn" class="hover:text-rose-500 transition-colors cursor-pointer">
+            Reset Dashboard
+          </button>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- Modal Overlays -->
+
+    <!-- Modal 1: Create Detailed Task -->
+    <div id="create-task-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs items-center justify-center p-4">
+      <div class="animate-scale-in bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-2xl w-full max-w-md p-6 overflow-hidden">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white font-display">Create Detailed Task</h3>
+          <button data-modal-close class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="detailed-task-form" class="space-y-4 pt-4">
+          <!-- Title -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Title <span class="text-rose-500">*</span></label>
+            <input type="text" id="task-title" required placeholder="e.g., Complete UI Prototype" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100" />
+          </div>
+
+          <!-- Description -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Description</label>
+            <textarea id="task-desc" placeholder="Write optional details or bullet points..." rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 resize-none"></textarea>
+          </div>
+
+          <!-- Settings Row (Priority & Category) -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Priority</label>
+              <select id="task-priority" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 cursor-pointer">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Category</label>
+              <select id="task-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 cursor-pointer">
+                <option value="personal">Personal</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="finance">Finance</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Due Date -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Due Date</label>
+            <input type="date" id="task-date" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 cursor-pointer" />
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" data-modal-close class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold cursor-pointer">
+              Create Task
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Edit Task Details -->
+    <div id="edit-task-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs items-center justify-center p-4">
+      <div class="animate-scale-in bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-2xl w-full max-w-md p-6 overflow-hidden">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white font-display">Edit Task Details</h3>
+          <button data-modal-close class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="edit-task-form" class="space-y-4 pt-4">
+          <!-- Title -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Title <span class="text-rose-500">*</span></label>
+            <input type="text" id="edit-task-title" required placeholder="Update your task title" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100" />
+          </div>
+
+          <!-- Description -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Description</label>
+            <textarea id="edit-task-desc" placeholder="Write optional details or bullet points..." rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 resize-none"></textarea>
+          </div>
+
+          <!-- Settings Row (Priority & Category) -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Priority</label>
+              <select id="edit-task-priority" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 cursor-pointer">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Category</label>
+              <select id="edit-task-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 cursor-pointer">
+                <option value="personal">Personal</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="finance">Finance</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Due Date -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Due Date</label>
+            <input type="date" id="edit-task-date" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-hidden text-slate-800 dark:text-slate-100 cursor-pointer" />
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" data-modal-close class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold cursor-pointer">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 3: Custom Confirmation Dialog (Replaces native confirm popups) -->
+    <div id="confirmation-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs items-center justify-center p-4">
+      <div class="animate-scale-in bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl shadow-2xl w-full max-w-sm p-6 overflow-hidden space-y-4">
+        <div class="flex items-start gap-3">
+          <span class="p-2.5 bg-rose-50 dark:bg-rose-950/30 text-rose-500 rounded-full flex-shrink-0">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </span>
+          <div class="space-y-1 flex-1">
+            <h4 id="confirm-title" class="text-lg font-bold text-slate-900 dark:text-white font-display">Are you sure?</h4>
+            <p id="confirm-desc" class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed break-words">
+              This action cannot be undone. Do you really wish to proceed with this task removal?
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button data-modal-close class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            Cancel
+          </button>
+          <button id="confirm-action-btn" class="w-full px-4 py-2.5 rounded-xl text-white bg-rose-500 hover:bg-rose-600 text-sm font-semibold transition-colors cursor-pointer">
+            Delete Task
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toast Notifications Host Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-3 pointer-events-none max-w-full px-4"></div>
+
+    <!-- Module Script Loader -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

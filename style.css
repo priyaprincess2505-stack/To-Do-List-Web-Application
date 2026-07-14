@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  
+  /* Sophisticated Dark Color Palette Custom Mappings */
+  --color-slate-950: #0A0A0C; /* Sophisticated Darkest base */
+  --color-slate-900: #141417; /* Card / panel bg */
+  --color-slate-800: #1A1A1E; /* Nested cards / inputs bg */
+  
+  --animate-fade-in: fade-in 0.3s ease-out forwards;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scale-in 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-out-right: slide-out-right 0.3s ease-in forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Custom Utilities & Theme Helpers */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode manual class helper */
+.dark {
+  color-scheme: dark;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-slate-800);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-200);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-700);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-300);
+}
+
+/* Smooth Task Strikethrough Animation */
+.strikethrough {
+  position: relative;
+  display: inline-block;
+}
+
+.strikethrough::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s ease-in-out;
+}
+
+.completed-task .strikethrough::after {
+  width: 100%;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Toggle Switch Smooth Transition */
+.theme-toggle-icon {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .theme-toggle-icon {
+  transform: rotate(360deg);
+}
+
+/* Task Item Transition States */
+.task-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.task-item.deleting {
+  transform: translateX(-50px) scale(0.9);
+  opacity: 0;
+}
+
+.task-item.adding {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+/* Custom Checkbox Animation */
+.custom-checkbox {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: relative;
+  height: 22px;
+  width: 22px;
+  background-color: transparent;
+  border: 2px solid var(--color-slate-300);
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .checkmark {
+  border-color: var(--color-slate-600);
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+  border-color: var(--color-indigo-500);
+  background-color: rgba(99, 102, 241, 0.05);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: var(--color-emerald-500);
+  border-color: var(--color-emerald-500);
+  transform: scale(1.05);
+}
+
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: all 0.2s;
+}
+
+.custom-checkbox input:checked ~ .checkmark::after {
+  display: block;
+}
+
+/* Card Glow Effect on Hover */
+.glow-card {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glow-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.12);
+}
+
+.dark .glow-card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 25px -2px rgba(99, 102, 241, 0.2);
+}
+
+/* Sophisticated Dark Typography Overrides */
+.dark h1#app-title,
+.dark h1#app-title span,
+.dark #empty-state h3,
+.dark .modal-overlay h3,
+.dark .modal-overlay h4,
+.dark h2 {
+  font-family: var(--font-serif) !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+}
+
+/* Light Mode Serif typography overrides to keep it beautiful */
+html.light h1#app-title,
+html.light h1#app-title span,
+html.light #empty-state h3,
+html.light .modal-overlay h3,
+html.light .modal-overlay h4,
+html.light h2 {
+  font-family: var(--font-serif) !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+
+/* Bento-box Spacing & Rounded Corner Smoothness */
+#statistics-section > div,
+#progress-indicator,
+#controls-section > div,
+#empty-state,
+#task-list-section > div,
+.modal-overlay > div,
+#task-container > div {
+  border-radius: 24px !important; /* Premium 3xl rounded-3xl feel */
+}
+
+/* Elegant Subtly Faded Borders in Dark Mode (white/5 and white/10) */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/60,
+.dark .border-slate-800,
+.dark .border-slate-800\/80 {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Glowing CTA Buttons matching the prototype */
+#open-create-modal-btn,
+#quick-add-btn,
+#confirm-action-btn,
+button[type="submit"] {
+  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2), 0 4px 6px -4px rgba(79, 70, 229, 0.2) !important;
+  transition: all 0.2s ease-in-out;
+}
+
+#open-create-modal-btn:hover,
+#quick-add-btn:hover,
+#confirm-action-btn:hover,
+button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -3px rgba(79, 70, 229, 0.35), 0 4px 6px -4px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* Completed Task Glowing translucent item in dark mode */
+.dark .completed-task {
+  background-color: rgba(99, 102, 241, 0.03) !important;
+  border-color: rgba(99, 102, 241, 0.15) !important;
+  box-shadow: none !important;
+}
+
+/* Input Glowing styles in Sophisticated Dark */
+.dark input[type="text"],
+.dark select,
+.dark textarea,
+.dark input[type="date"] {
+  background-color: #1A1A1E !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.2s ease;
+}
+
+.dark input[type="text"]:focus,
+.dark select:focus,
+.dark textarea:focus,
+.dark input[type="date"]:focus {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
